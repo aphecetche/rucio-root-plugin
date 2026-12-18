@@ -1,3 +1,5 @@
+// Keep test assertions active in optimized builds.
+#undef NDEBUG
 #include <cassert>
 #include <iostream>
 #include <stdexcept>
