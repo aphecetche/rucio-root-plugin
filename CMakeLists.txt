@@ -67,9 +67,12 @@ set_target_properties(RucioROOT PROPERTIES
   MACOSX_RPATH ON
 )
 
-root_generate_dictionary(G__RucioROOT ${RUCIO_ROOT_PLUGIN_HEADERS}
+# Cling must be able to parse the plugin class after the source tree is gone.
+# Embed its declaration in the dictionary instead of referencing source headers.
+root_generate_dictionary(G__RucioROOT TRucioFile.h
   MODULE RucioROOT
   LINKDEF inc/LinkDef.h
+  OPTIONS -inlineInputHeader
 )
 
 install(TARGETS RucioROOT
